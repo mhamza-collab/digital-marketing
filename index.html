@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digitek Vista — Digital Marketing Agency</title>
+  <meta name="description" content="Digitek Vista helps brands grow with SEO, paid ads, social media, and content marketing that drive measurable results." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-2: #111a3a;
+      --card: #141c3a;
+      --text: #e8ecf8;
+      --muted: #9aa3c7;
+      --primary: #6c5ce7;
+      --primary-2: #00d2ff;
+      --accent: #ff6b6b;
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 14px;
+      --max: 1140px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(108, 92, 231, 0.35), transparent 60%),
+                  radial-gradient(900px 500px at -10% 10%, rgba(0, 210, 255, 0.18), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(11, 16, 32, 0.7);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.2px;
+    }
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(108, 92, 231, 0.5);
+    }
+    nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    nav a {
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    nav a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 10px 30px rgba(108, 92, 231, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 36px rgba(108, 92, 231, 0.5); }
+    .btn-ghost {
+      color: var(--text);
+      background: transparent;
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.04); }
+
+    /* Hero */
+    .hero {
+      padding: 96px 0 80px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(108, 92, 231, 0.12);
+      border: 1px solid rgba(108, 92, 231, 0.35);
+      color: #c9c1ff;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1.05;
+      margin: 0 0 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(135deg, var(--primary-2), var(--primary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 64px;
+    }
+    .stat {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      text-align: center;
+    }
+    .stat .num {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary-2), var(--primary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .stat .label { color: var(--muted); font-size: 14px; }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    .section-head { text-align: center; max-width: 700px; margin: 0 auto 48px; }
+    .section-head h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+    }
+    .section-head p { color: var(--muted); margin: 0; }
+
+    /* Services */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .service {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .service:hover {
+      transform: translateY(-4px);
+      border-color: rgba(108, 92, 231, 0.5);
+    }
+    .icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(108,92,231,0.25), rgba(0,210,255,0.25));
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      font-size: 22px;
+    }
+    .service h3 { margin: 0 0 8px; font-size: 19px; }
+    .service p { color: var(--muted); margin: 0; font-size: 15px; }
+
+    /* Why us */
+    .why {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .why ul {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0 0;
+    }
+    .why li {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .why li:last-child { border-bottom: 0; }
+    .check {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .why-card {
+      background: linear-gradient(160deg, rgba(108,92,231,0.18), rgba(0,210,255,0.1));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+    }
+    .why-card h3 { margin: 0 0 8px; font-size: 22px; }
+    .why-card p { color: var(--muted); margin: 0 0 22px; }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, rgba(108,92,231,0.2), rgba(0,210,255,0.12));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 56px 32px;
+      text-align: center;
+    }
+    .cta h2 { font-size: clamp(26px, 4vw, 36px); margin: 0 0 12px; }
+    .cta p { color: var(--muted); margin: 0 0 24px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .services { grid-template-columns: repeat(2, 1fr); }
+      .why { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      nav ul { display: none; }
+    }
+    @media (max-width: 560px) {
+      .services { grid-template-columns: 1fr; }
+      .hero { padding: 64px 0 56px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-mark">DV</span>
+        Digitek Vista
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why">Why us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="#contact" class="btn btn-primary">Get a quote</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Performance-driven digital marketing</span>
+        <h1>Grow your brand with <span class="grad">data-driven</span> marketing</h1>
+        <p>We help ambitious businesses attract more customers, increase revenue, and build memorable brands through SEO, paid ads, social media, and content that performs.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">Start your project</a>
+          <a href="#services" class="btn btn-ghost">Explore services</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><div class="num">120+</div><div class="label">Happy clients</div></div>
+          <div class="stat"><div class="num">5x</div><div class="label">Average ROI</div></div>
+          <div class="stat"><div class="num">98%</div><div class="label">Retention rate</div></div>
+          <div class="stat"><div class="num">8+</div><div class="label">Years of expertise</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>What we do best</h2>
+          <p>A full-stack growth team focused on turning clicks into customers and customers into advocates.</p>
+        </div>
+        <div class="services">
+          <div class="service">
+            <div class="icon">🔍</div>
+            <h3>SEO &amp; Content</h3>
+            <p>Rank higher, get found, and attract qualified traffic with technical SEO and content that converts.</p>
+          </div>
+          <div class="service">
+            <div class="icon">📈</div>
+            <h3>Paid Advertising</h3>
+            <p>Google Ads, Meta, LinkedIn — campaigns engineered for ROAS, not just impressions.</p>
+          </div>
+          <div class="service">
+            <div class="icon">📱</div>
+            <h3>Social Media</h3>
+            <p>On-brand content, community engagement, and creator partnerships that build loyal audiences.</p>
+          </div>
+          <div class="service">
+            <div class="icon">✉️</div>
+            <h3>Email &amp; CRM</h3>
+            <p>Automated journeys and lifecycle campaigns that nurture leads into long-term customers.</p>
+          </div>
+          <div class="service">
+            <div class="icon">🎨</div>
+            <h3>Brand &amp; Design</h3>
+            <p>Identity, websites, and creative that make your brand instantly recognizable and trustworthy.</p>
+          </div>
+          <div class="service">
+            <div class="icon">📊</div>
+            <h3>Analytics</h3>
+            <p>Clear dashboards and attribution so you know exactly what's working and where to invest next.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="container why">
+        <div>
+          <div class="section-head" style="text-align: left; margin: 0;">
+            <h2>Why teams choose Digitek Vista</h2>
+            <p>We're not a "spray-and-pray" agency. Every dollar is tracked, tested, and tied to measurable outcomes.</p>
+          </div>
+          <ul>
+            <li><span class="check">✓</span><div><strong>Senior-led strategy.</strong> You work directly with experienced strategists — no junior handoffs.</div></li>
+            <li><span class="check">✓</span><div><strong>Transparent reporting.</strong> Real-time dashboards and weekly insights, not vanity metrics.</div></li>
+            <li><span class="check">✓</span><div><strong>Channel-agnostic.</strong> We invest where your audience actually converts.</div></li>
+            <li><span class="check">✓</span><div><strong>Fast execution.</strong> Most campaigns live within 14 days of kickoff.</div></li>
+          </ul>
+        </div>
+        <div class="why-card">
+          <h3>Free 30-minute strategy call</h3>
+          <p>Tell us about your business and we'll map out three concrete opportunities to grow — no strings attached.</p>
+          <a href="#contact" class="btn btn-primary">Book your call</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="cta">
+          <h2>Ready to grow?</h2>
+          <p>Let's talk about your goals and how we can help you reach them faster.</p>
+          <a href="mailto:contact@digitekvista.com" class="btn btn-primary">contact@digitekvista.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div>© <span id="year"></span> Digitek Vista. All rights reserved.</div>
+      <div>Made with care — built to perform.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
